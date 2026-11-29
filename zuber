@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location Sharing</title>
+</head>
+<body style="font-family:Arial;text-align:center;padding:30px">
+<h2>Share Your Location</h2>
+<p>Share your location only if you want to.</p>
+
+<button onclick="shareLocation()" style="padding:15px">
+Share My Location
+</button>
+
+<p id="result"></p>
+
+<script>
+function shareLocation() {
+  navigator.geolocation.getCurrentPosition(
+    function(p) {
+      const lat = p.coords.latitude;
+      const lon = p.coords.longitude;
+      const link = "https://maps.google.com/?q=" + lat + "," + lon;
+      document.getElementById("result").innerHTML =
+        '<a href="' + link + '" target="_blank">Open my location on Maps</a>';
+    },
+    function() {
+      document.getElementById("result").innerText =
+        "Location permission denied.";
+    }
+  );
+}
+</script>
+</body>
+</html>
